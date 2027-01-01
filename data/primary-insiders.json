@@ -1,18 +1,11 @@
 {
-  "updated": "2026-12-31T13:53:32.923Z",
+  "updated": "2027-01-01T14:29:47.152Z",
   "companies": [
     {
       "isin": "NO0010345853",
       "ticker": "AKERBP",
       "name": "Aker BP ASA",
       "insiders": [
-        {
-          "COMPANY\nUNSORTED": "Aker BP ASA",
-          "SURNAME\nUNSORTED": "Arif",
-          "FIRST NAME\nUNSORTED": "Talar",
-          "TITLE \nUNSORTED": "SVP Ula",
-          "POSITION\nUNSORTED": ""
-        },
         {
           "COMPANY\nUNSORTED": "Aker BP ASA",
           "SURNAME\nUNSORTED": "ARVESEN",
@@ -148,27 +141,6 @@
         },
         {
           "COMPANY\nUNSORTED": "Aker BP ASA",
-          "SURNAME\nUNSORTED": "LYNG",
-          "FIRST NAME\nUNSORTED": "HANS",
-          "TITLE \nUNSORTED": "Asset Manager Alvheim",
-          "POSITION\nUNSORTED": ""
-        },
-        {
-          "COMPANY\nUNSORTED": "Aker BP ASA",
-          "SURNAME\nUNSORTED": "Mogstad",
-          "FIRST NAME\nUNSORTED": "Marte",
-          "TITLE \nUNSORTED": "SVP PRO Growth",
-          "POSITION\nUNSORTED": ""
-        },
-        {
-          "COMPANY\nUNSORTED": "Aker BP ASA",
-          "SURNAME\nUNSORTED": "Molvig",
-          "FIRST NAME\nUNSORTED": "Ole-Johan",
-          "TITLE \nUNSORTED": "SVP Valhall",
-          "POSITION\nUNSORTED": ""
-        },
-        {
-          "COMPANY\nUNSORTED": "Aker BP ASA",
           "SURNAME\nUNSORTED": "NYSTEIN",
           "FIRST NAME\nUNSORTED": "ROLF",
           "TITLE \nUNSORTED": "SVP Transformation",
@@ -246,24 +218,10 @@
         },
         {
           "COMPANY\nUNSORTED": "Aker BP ASA",
-          "SURNAME\nUNSORTED": "Vidnes",
-          "FIRST NAME\nUNSORTED": "Georg",
-          "TITLE \nUNSORTED": "SVP Grieg-Aasen",
-          "POSITION\nUNSORTED": ""
-        },
-        {
-          "COMPANY\nUNSORTED": "Aker BP ASA",
           "SURNAME\nUNSORTED": "Vik",
           "FIRST NAME\nUNSORTED": "Tore",
           "TITLE \nUNSORTED": "",
           "POSITION\nUNSORTED": "Employee-elected board member"
-        },
-        {
-          "COMPANY\nUNSORTED": "Aker BP ASA",
-          "SURNAME\nUNSORTED": "Øvretveit",
-          "FIRST NAME\nUNSORTED": "Thomas",
-          "TITLE \nUNSORTED": "SVP Operations",
-          "POSITION\nUNSORTED": ""
         }
       ]
     }
