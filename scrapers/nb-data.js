@@ -253,13 +253,21 @@ async function buildInterest() {
   }));
 
   const usYields = await settle("US Treasury", async () => {
-    const url = `https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=${new Date().getFullYear()}`;
-    const res = await fetch(url, { headers: { "User-Agent": "convert-nb-data/1.0" } });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const xml = await res.text();
-    const entries = xml.split(/<entry[\s>]/).slice(1);
+    // Ved årsskiftet svarer Treasury 404 (eller tom feed) for det nye året til første
+    // notering er publisert. Da brukes siste notering fra året før.
+    const entriesFor = async (year) => {
+      const res = await fetchWithRetry(`https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=${year}`);
+      if (res.status === 404) return [];
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return (await res.text()).split(/<entry[\s>]/).slice(1);
+    };
+    const now = new Date();
+    const year = now.getUTCFullYear();
+    let entries = await entriesFor(year);
+    // Kun i januar: senere på året er manglende data en reell feil som skal varsles.
+    if (!entries.length && now.getUTCMonth() === 0) entries = await entriesFor(year - 1);
     const last = entries[entries.length - 1];
-    if (!last) throw new Error("ingen entries");
+    if (!last) throw new Error(`ingen data for ${year}`);
     const rates = {};
     for (const t of Object.keys(US_TENOR_KEYS)) {
       const m = last.match(new RegExp(`<d:${US_TENOR_KEYS[t]}[^>]*>([^<]*)<`));
